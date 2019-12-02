@@ -118,6 +118,7 @@ you must edit the `name` and `extra_compile_args` at least.
 This `setup.py` is like a Template that you should edit for it to work correctly.
 Check the Python Documentation if you dont know how to make a `setup.py`.  
 
+Commit and Push the `setup.py` and `setup.cfg` to GitHub.
 From now on, this documentation assumes you already have a working `setup.py` and `setup.cfg` on your Repo.
 If you have problems creating the `setup.py` and `setup.cfg` check the Python Documentation.
 
