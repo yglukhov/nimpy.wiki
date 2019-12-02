@@ -4,7 +4,7 @@
 
 ### Publish to PYPI
 
-This tutorial assumes you already have a `setup.py` on your Repo,
+This documentation assumes you already have a `setup.py` on your Repo,
 check Python Documentation if you dont know how to make a `setup.py`.
 
 You must have a valid active PyPI username and password to upload to PyPI,
