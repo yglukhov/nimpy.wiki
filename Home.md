@@ -230,3 +230,5 @@ Remember that PyPI wont allow to re-upload the same file even if you delete it,
 so if you want to overwrite the file uploaded to PyPI you must bump version up.
 
 From now on, every time you make a new Release, it will be automatically uploaded to PYPI.
+
+**Live Working Example:** https://github.com/juancarlospaco/faster-than-requests/commit/a4be5be5ef7dfbe110df882a9fe45cfb869ff336/checks?check_suite_id=336800193
