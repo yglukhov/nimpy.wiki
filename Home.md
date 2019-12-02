@@ -92,6 +92,7 @@ jobs:
 
 Edit `CHOOSENIM_CHOOSE_VERSION` to the version you choose or the latest.
 Edit `MAIN_MODULE: "src/main.nim"` to your main module `.nim` file.
+You can alternatively compile to C using NimScript, Nimble build tasks, Bash Scripts, etc.
 
 If you want to upload to the Testing fake PyPI Server instead of the real one, uncomment the lines:
 
