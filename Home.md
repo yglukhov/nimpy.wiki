@@ -4,8 +4,122 @@
 
 ### Publish to PYPI
 
-This documentation assumes you already have a `setup.py` on your Repo,
-check Python Documentation if you dont know how to make a `setup.py`.
+Create a new file on your repo named `setup.cfg`, and paste this on that new file:
+
+```ini
+# See: https://setuptools.readthedocs.io/en/latest/setuptools.html#metadata
+[metadata]
+name             = example
+provides         = example
+description      = example package
+url              = https://github.com/example/example
+download_url     = https://github.com/example/example
+author           = Graydon Hoare
+author_email     = example@example.com
+maintainer       = Ryan Dahl
+maintainer_email = example@example.com
+keywords         = python3, exampletag, sometag
+license          = MIT
+platforms        = Linux, Darwin, Windows
+version          = attr: somepythonmodule.__version__
+project_urls     =
+    Docs = https://github.com/example/example/README.md
+    Bugs = https://github.com/example/example/issues
+    CI   = https://github.com/example/example/actions
+
+license_file = LICENSE
+long_description = file: README.md
+long_description_content_type = text/markdown
+classifiers =  # https://pypi.python.org/pypi?%3Aaction=list_classifiers
+    Development Status :: 5 - Production/Stable
+    Environment :: Console
+    Environment :: Other Environment
+    Intended Audience :: Developers
+    Intended Audience :: Other Audience
+    Natural Language :: English
+    License :: OSI Approved :: GNU General Public License (GPL)
+    License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)
+    License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)
+    License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)
+    Operating System :: OS Independent
+    Operating System :: POSIX :: Linux
+    Operating System :: Microsoft :: Windows
+    Operating System :: MacOS :: MacOS X
+    Programming Language :: Python
+    Programming Language :: Python :: 3
+    Programming Language :: Python :: 3 :: Only
+    Programming Language :: Python :: 3.6
+    Programming Language :: Python :: Implementation :: CPython
+    Topic :: Software Development
+
+[options]
+zip_safe = True
+include_package_data = True
+python_requires  = >3.6
+packages         = find:
+
+[bdist_wheel]
+universal = 1
+
+[install_lib]
+compile = 0
+optimize = 2
+
+[bdist_egg]
+exclude-source-files = false
+
+[options.package_data]
+* = *.c, *.h, nimbase.h
+
+[options.exclude_package_data]
+* = *.py, *.nim, *.so, *.md, *.dll, *.zip, *.js, *.tests, *.tests.*, tests.*, tests, README.md
+
+[options.packages.find]
+where   = .
+include = *.c, *.h, nimbase.h
+exclude = *.py, *.nim, *.so, *.dll, *.zip, *.js, *.tests, *.tests.*, tests.*, tests, README.md
+
+```
+
+Edit the `setup.cfg` from *placeholder* values to your personal settings.
+This `setup.cfg` is like a Template that you should edit for it to work correctly.
+Check the Python Documentation if you dont know how to make a `setup.cfg`.
+
+Create a new file on your repo named `setup.py`, and paste this on that new file:
+
+```python
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+from setuptools import Extension
+from setuptools import setup
+from os import listdir
+
+sources = []
+for c_source_file in listdir():
+    if c_source_file.endswith(".c"):
+        sources.append(c_source_file)
+
+setup(
+    ext_modules = [
+        Extension(
+            name               = "example",  # Change it to your project name.
+            sources            = sources,
+            extra_compile_args = ["-flto", "-ffast-math", "-march=native", "-mtune=native", "-O3", "-fno-ident", "-fsingle-precision-constant"],  # Change it to your project needs.
+            extra_link_args    = ["-s"],
+            include_dirs       = ["."],
+        )
+    ]
+)
+
+```
+
+Edit the `setup.py` from *placeholder* values to your personal settings,
+you must edit the `name` and `extra_compile_args` at least.
+This `setup.py` is like a Template that you should edit for it to work correctly.
+Check the Python Documentation if you dont know how to make a `setup.py`.  
+
+From now on, this documentation assumes you already have a working `setup.py` and `setup.cfg` on your Repo.
+If you have problems creating the `setup.py` and `setup.cfg` check the Python Documentation.
 
 You must have a valid active PyPI username and password to upload to PyPI,
 if you do not have one go to https://pypi.org/account/register and register yourself,
