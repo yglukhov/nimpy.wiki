@@ -232,3 +232,96 @@ so if you want to overwrite the file uploaded to PyPI you must bump version up.
 From now on, every time you make a new Release, it will be automatically uploaded to PYPI.
 
 **Live Working Example:** https://github.com/juancarlospaco/faster-than-requests/commit/a4be5be5ef7dfbe110df882a9fe45cfb869ff336/checks?check_suite_id=336800193
+
+---
+
+### Build every Push
+
+On your Repo create a new file `/.github/workflows/nimpy_build.yml`,
+create the folders if needed, create the file if needed, and paste the whole following content:
+
+```yaml
+name: Build Nimpy
+
+on: [push]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v1
+    - uses: actions/setup-python@v1
+
+    - name: Set Global Environment Variables
+      uses: allenevans/set-env@v1.0.0
+      with:
+        CHOOSENIM_CHOOSE_VERSION: "1.0.4"
+        CHOOSENIM_NO_ANALYTICS: 1
+        MAIN_MODULE: "src/main.nim"
+        MODULE_NAME: "example"
+
+    - name: Update Python PIP
+      run: pip3 install --upgrade --disable-pip-version-check pip setuptools
+
+    - name: Cache choosenim
+      id: cache-choosenim
+      uses: actions/cache@v1
+      with:
+        path: ~/.choosenim
+        key: ${{ runner.os }}-choosenim-$CHOOSENIM_CHOOSE_VERSION
+
+    - name: Cache nimble
+      id: cache-nimble
+      uses: actions/cache@v1
+      with:
+        path: ~/.nimble
+        key: ${{ runner.os }}-nimble-$CHOOSENIM_CHOOSE_VERSION
+
+    - name: Install Nim via Choosenim
+      if: steps.cache-choosenim.outputs.cache-hit != 'true' || steps.cache-nimble.outputs.cache-hit != 'true'
+      run: |
+        curl https://nim-lang.org/choosenim/init.sh -sSf > init.sh
+        sh init.sh -y
+
+    - name: Nimble Refresh
+      run: |
+        export PATH=$HOME/.nimble/bin:$PATH
+        nimble -y refresh
+
+    - name: Nimble Install dependencies
+      run: |
+        export PATH=$HOME/.nimble/bin:$PATH
+        nimble -y install nimpy
+
+    - name: Compile DEBUG Mode
+      run: |
+        export PATH=$HOME/.nimble/bin:$PATH
+        nim c -d:ssl --threads:on --app:lib $MAIN_MODULE
+
+    - name: Compile RELEASE Mode
+      run: |
+        export PATH=$HOME/.nimble/bin:$PATH
+        nim c -d:release -d:danger -d:ssl --threads:on --app:lib -o:$MODULE_NAME.so $MAIN_MODULE
+
+    - name: Strip Binary
+      run: strip --strip-all $MODULE_NAME.so
+
+    - name: Import Binary
+      run: python3 -c "import $MODULE_NAME"  # You can add more steps and tests after this step.
+
+```
+
+Edit `CHOOSENIM_CHOOSE_VERSION` to the version you choose or the latest.
+Edit `MAIN_MODULE: "src/main.nim"` to your main module `.nim` file.
+Edit `MODULE_NAME: "example"` to your actual module Python name.
+You can alternatively compile to C using NimScript, Nimble build tasks, Bash Scripts, etc.
+
+Commit and Push the YAML to GitHub.
+
+Wait for the GitHub Action to complete, you can check the progress at `https://github.com/USER/REPO/actions`.
+
+From now on, every time you make push a new commit, it will be automatically Build using GitHub Actions.
+
+**Live Working Example:** https://github.com/juancarlospaco/faster-than-requests/commit/64424826ac9d23c2ded3a5fcd5c6ced45d5d3c63/checks?check_suite_id=336794312
