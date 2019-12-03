@@ -335,3 +335,8 @@ From now on, every time you make push a new commit, it will be automatically Bui
 Alternative PIP re-implementation written using Nim, uses official PyPI API, faster and smaller,
 wont depend on Pythons PIP so it works even with PIP/Virtualenv broken,
 designed to install Python stuff on Docker/Alpine: https://github.com/juancarlospaco/plz#plz
+
+#### Python Syntax
+
+Nimpylib is a collection of python-like operators and functions (syntax sugar).
+It can help you to translate your Python program to Nim: https://github.com/Yardanico/nimpylib#nimpylib
