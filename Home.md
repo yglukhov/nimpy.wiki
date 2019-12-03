@@ -325,3 +325,13 @@ Wait for the GitHub Action to complete, you can check the progress at `https://g
 From now on, every time you make push a new commit, it will be automatically Build using GitHub Actions.
 
 **Live Working Example:** https://github.com/juancarlospaco/faster-than-requests/commit/64424826ac9d23c2ded3a5fcd5c6ced45d5d3c63/checks?check_suite_id=336794312
+
+---
+
+## Other Resources
+
+#### PIP Alternative
+
+Alternative PIP re-implementation written using Nim, uses official PyPI API, faster and smaller,
+wont depend on Pythons PIP so it works even with PIP/Virtualenv broken,
+designed to install Python stuff on Docker/Alpine: https://github.com/juancarlospaco/plz#plz
