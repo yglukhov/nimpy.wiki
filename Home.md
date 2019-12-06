@@ -358,3 +358,9 @@ designed to install Python stuff on Docker/Alpine.
 Official Wiki for Python developers learning Nim.
 
 - https://github.com/nim-lang/Nim/wiki/Nim-for-Python-Programmers
+
+### Install Nim inside Virtualenv
+
+This package can be used to install the Nim compiler inside a Python virtualenv. PIP installable.
+
+- https://bitbucket.org/ruamel/nim_install & https://pypi.org/project/nim-install
