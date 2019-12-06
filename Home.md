@@ -330,13 +330,13 @@ From now on, every time you make push a new commit, it will be automatically Bui
 
 ## Other Resources
 
-### PIP Alternative
+### Import Nim source code files on Python
 
-Alternative PIP re-implementation written using Nim, uses official PyPI API, faster and smaller,
-wont depend on Pythons PIP so it works even with PIP/Virtualenv broken,
-designed to install Python stuff on Docker/Alpine.
+With Nimporter, you can simply import Nim source code files as if they were Python modules, 
+and use them seamlessly with Python code. 
+Compile Nim extensions when importing them automatically!. You can simply import the nim source code files.
 
-- https://github.com/juancarlospaco/plz#plz
+- https://github.com/Pebaz/nimporter#nimporter
 
 ### Python Syntax
 
@@ -345,10 +345,10 @@ It can help you to translate your Python program to Nim.
 
 - https://github.com/Yardanico/nimpylib#nimpylib
 
-### Import Nim source code files on Python
+### PIP Alternative
 
-With Nimporter, you can simply import Nim source code files as if they were Python modules, 
-and use them seamlessly with Python code. 
-Compile Nim extensions when importing them automatically!. You can simply import the nim source code files.
+Alternative PIP re-implementation written using Nim, uses official PyPI API, faster and smaller,
+wont depend on Pythons PIP so it works even with PIP/Virtualenv broken,
+designed to install Python stuff on Docker/Alpine.
 
-- https://github.com/Pebaz/nimporter#nimporter
+- https://github.com/juancarlospaco/plz#plz
