@@ -352,3 +352,9 @@ wont depend on Pythons PIP so it works even with PIP/Virtualenv broken,
 designed to install Python stuff on Docker/Alpine.
 
 - https://github.com/juancarlospaco/plz#plz
+
+### Nim for Python developers
+
+Official Wiki for Python developers learning Nim.
+
+- https://github.com/nim-lang/Nim/wiki/Nim-for-Python-Programmers
