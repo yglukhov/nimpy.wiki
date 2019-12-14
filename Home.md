@@ -332,8 +332,38 @@ From now on, every time you make push a new commit, it will be automatically Bui
 
 Useful Pragmas that work with Nimpy.
 
-- `discardable` https://nim-lang.org/docs/manual.html#statements-and-expressions-discard-statement
-- `noreturn` https://nim-lang.org/docs/manual.html#pragmas-noreturn-pragma Mark functions that do not need a return value with this pragma.
+#### discardable
+
+Syntax `{.discardable.}` 
+
+Docs https://nim-lang.org/docs/manual.html#statements-and-expressions-discard-statement
+
+#### noreturn
+
+Syntax `{.noreturn.}` 
+
+Docs https://nim-lang.org/docs/manual.html#pragmas-noreturn-pragma 
+
+Mark functions that do not need a return value with this pragma.
+
+#### compiletime
+
+Syntax `{.compiletime.}` 
+
+Docs https://nim-lang.org/docs/manual.html#pragmas-compiletime-pragma 
+
+If you want to get truly immutable things on Python or if you want to get a compile time function execution, 
+you can use compiletime pragma or simply return a `const`.
+
+#### linearscanend
+
+Syntax `{.linearscanend.}`
+
+Docs https://nim-lang.org/docs/manual.html#pragmas-linearscanend-pragma
+
+If you come from Python, on Nim you have a better and faster alternative to `if..elif...else`, 
+the case switch compiles to more optimized code (all cases must be covered), 
+to improve performance of a long case switch you can use linearscanend pragma.
 
 ---
 
