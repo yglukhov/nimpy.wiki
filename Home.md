@@ -328,6 +328,15 @@ From now on, every time you make push a new commit, it will be automatically Bui
 
 ---
 
+## Pragmas
+
+Useful Pragmas that work with Nimpy.
+
+- `discardable` https://nim-lang.org/docs/manual.html#statements-and-expressions-discard-statement
+- `noreturn` https://nim-lang.org/docs/manual.html#pragmas-noreturn-pragma Mark functions that do not need a return value with this pragma.
+
+---
+
 ## Other Resources
 
 ### Import Nim source code files on Python
