@@ -344,7 +344,7 @@ Syntax `{.noreturn.}`
 
 Docs https://nim-lang.org/docs/manual.html#pragmas-noreturn-pragma 
 
-Mark functions that do not need a return value with this pragma.
+Mark functions that do not need a return value with this pragma, the generated machine code will not have the return.
 
 #### compiletime
 
