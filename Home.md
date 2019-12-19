@@ -365,6 +365,20 @@ If you come from Python, on Nim you have a better and faster alternative to `if.
 the case switch compiles to more optimized code (all cases must be covered), 
 to improve performance of a long case switch you can use linearscanend pragma.
 
+#### exportc
+
+Syntax `{.exportc.}` 
+
+Docs https://nim-lang.org/docs/manual.html#foreign-function-interface-exportc-pragma
+
+C and C++ by design use Mangling, in short if your code has `foo()` function then it will compile to `foo_s0m3H4sh()`,
+this is not *invented* by Nim is just how things work, if you want to debug/read the C code by hand, 
+you can use exportc pragma to temporarily omit the mangling. This is not recommended for production.
+
+```nim
+proc foo() {.exportpy, exportc: "foo".} =
+```
+
 ---
 
 ## Other Resources
