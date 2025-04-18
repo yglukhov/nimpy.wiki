@@ -396,7 +396,7 @@ Compile Nim extensions when importing them automatically!. You can simply import
 Nimpylib is a collection of python-like operators and functions (syntax sugar).
 It can help you to translate your Python program to Nim.
 
-- https://github.com/Yardanico/nimpylib#nimpylib
+- https://github.com/nimpylib/pylib
 
 ### PIP Alternative
 
